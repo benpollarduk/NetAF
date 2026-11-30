@@ -46,7 +46,12 @@ namespace NetAF.Targets.Console.Rendering
             var foregroundPattern = $"{Regex.Escape(Ansi.ANSI_SET_FOREGROUND)}\\d{{1,3}};\\d{{1,3}};\\d{{1,3}}m";
             var backgroundPattern = $"{Regex.Escape(Ansi.ANSI_SET_BACKGROUND)}\\d{{1,3}};\\d{{1,3}};\\d{{1,3}}m";
 
-            return Regex.Replace(value, $"{foregroundPattern}|{backgroundPattern}", string.Empty);
+            return Regex.Replace(
+                value,
+                $"{foregroundPattern}|{backgroundPattern}",
+                string.Empty,
+                RegexOptions.None,
+                TimeSpan.FromMilliseconds(100));
         }
 
         #endregion
