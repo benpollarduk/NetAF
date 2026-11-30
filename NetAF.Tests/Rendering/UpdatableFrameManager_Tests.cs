@@ -14,6 +14,7 @@ namespace NetAF.Tests.Rendering
             public bool WasRenderCalled { get; private set; }
             public bool WasReRenderCalled { get; private set; }
             public event EventHandler<IFrame> Updated;
+            public event EventHandler<IFrame> Finished;
 
             public string ToPresentableString()
             {
