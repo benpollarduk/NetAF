@@ -126,14 +126,11 @@ namespace NetAF.Targets.Console.Rendering
             if (renderAll)
             {
                 // render everything
-                stringBuilder.Append(((IFrame)CurrentFrame).ToPresentableString());
+                stringBuilder.Append(CurrentFrame.ToPresentableString());
             }
             else
             {
                 // render changes only
-
-                var suppressColor = Ansi.IsColorSuppressed();
-
                 stringBuilder.Append(Ansi.ANSI_HIDE_CURSOR);
 
                 static bool areCellsEqual(AnsiCell a, AnsiCell b) => a.Character == b.Character && a.Foreground.Equals(b.Foreground) && a.Background.Equals(b.Background);
@@ -141,7 +138,7 @@ namespace NetAF.Targets.Console.Rendering
                 for (var y = 0; y < CurrentFrame.Height; y++)
                     for (var x = 0; x < CurrentFrame.Width; x++)
                         if (!areCellsEqual(backBuffer[x, y], currentBuffer[x, y]))
-                            AppendCell(stringBuilder, currentBuffer[x, y], x, y, suppressColor);
+                            AppendCell(stringBuilder, currentBuffer[x, y], x, y);
             }
 
             backBuffer = currentBuffer;
@@ -164,16 +161,16 @@ namespace NetAF.Targets.Console.Rendering
             return buffer;
         }
 
-        private static void AppendCell(StringBuilder stringBuilder, AnsiCell cell, int x, int y, bool suppressColor)
+        private static void AppendCell(StringBuilder stringBuilder, AnsiCell cell, int x, int y)
         {
             // set position
             stringBuilder.Append(Ansi.GetAnsiCursorPositionEscapeSequence(x, y));
 
             // set background
-            stringBuilder.Append(Ansi.GetAnsiBackgroundEscapeSequence(suppressColor ? AnsiColor.Black : cell.Background));
+            stringBuilder.Append(Ansi.GetAnsiBackgroundEscapeSequence(cell.Background));
 
             // set foreground
-            stringBuilder.Append(Ansi.GetAnsiForegroundEscapeSequence(suppressColor ? AnsiColor.White : cell.Foreground));
+            stringBuilder.Append(Ansi.GetAnsiForegroundEscapeSequence(cell.Foreground));
 
             // set character
             stringBuilder.Append(cell.Character == 0 ? ' ' : cell.Character);

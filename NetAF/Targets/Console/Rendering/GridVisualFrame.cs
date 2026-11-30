@@ -1,4 +1,3 @@
-using NetAF.Rendering;
 using System.Text;
 
 namespace NetAF.Targets.Console.Rendering
@@ -32,11 +31,10 @@ namespace NetAF.Targets.Console.Rendering
         /// </summary>
         /// <param name="x">The x position of the cell.</param>
         /// <param name="y">The x position of the cell.</param>
-        /// <param name="suppressColor">Specify if color should be suppressed.</param>
         /// <returns>The color.</returns>
-        private AnsiColor GetForegroundColor(int x, int y, bool suppressColor)
+        private AnsiColor GetForegroundColor(int x, int y)
         {
-            return !suppressColor ? builder.GetCellForegroundColor(x, y) : AnsiColor.BrightWhite;
+            return builder.GetCellForegroundColor(x, y);
         }
 
         /// <summary>
@@ -44,11 +42,10 @@ namespace NetAF.Targets.Console.Rendering
         /// </summary>
         /// <param name="x">The x position of the cell.</param>
         /// <param name="y">The x position of the cell.</param>
-        /// <param name="suppressColor">Specify if color should be suppressed.</param>
         /// <returns>The color.</returns>
-        private AnsiColor GetBackgroundColor(int x, int y, bool suppressColor)
+        private AnsiColor GetBackgroundColor(int x, int y)
         {
-            return !suppressColor ? builder.GetCellBackgroundColor(x, y) : builder.GetCellBackgroundColor(x, y).ToGray();
+            return builder.GetCellBackgroundColor(x, y);
         }
 
         /// <summary>
@@ -57,19 +54,18 @@ namespace NetAF.Targets.Console.Rendering
         /// <param name="stringBuilder">The string builder.</param>
         /// <param name="x">The x position of the cell.</param>
         /// <param name="y">The x position of the cell.</param>
-        /// <param name="suppressColor">True if color should be suppressed, else false.</param>
         /// <param name="lastForeground">The last foreground color.</param>
         /// <param name="lastBackground">The last background color.</param>
-        private void RenderCharacter(StringBuilder stringBuilder, int x, int y, bool suppressColor, ref AnsiColor lastForeground, ref AnsiColor lastBackground)
+        private void RenderCharacter(StringBuilder stringBuilder, int x, int y, ref AnsiColor lastForeground, ref AnsiColor lastBackground)
         {
             var c = builder.GetCharacter(x, y);
-            var backgroundColor = GetBackgroundColor(x, y, suppressColor);
+            var backgroundColor = GetBackgroundColor(x, y);
 
             UpdateBackgroundColor(stringBuilder, x, y, backgroundColor, ref lastBackground);
 
             if (c != 0)
             {
-                var foregroundColor = GetForegroundColor(x, y, suppressColor);
+                var foregroundColor = GetForegroundColor(x, y);
                 UpdateForegroundColor(stringBuilder, x, y, foregroundColor, ref lastForeground);
                 stringBuilder.Append(c);
             }
@@ -87,7 +83,6 @@ namespace NetAF.Targets.Console.Rendering
         public string ToPresentableString()
         {
             var stringBuilder = new StringBuilder();
-            var suppressColor = Ansi.IsColorSuppressed();
 
             stringBuilder.Append(Ansi.ANSI_HIDE_CURSOR);
 
@@ -97,7 +92,7 @@ namespace NetAF.Targets.Console.Rendering
             for (var y = 0; y < builder.DisplaySize.Height; y++)
             {
                 for (var x = 0; x < builder.DisplaySize.Width; x++)
-                    RenderCharacter(stringBuilder, x, y, suppressColor, ref lastForeground, ref lastBackground);
+                    RenderCharacter(stringBuilder, x, y, ref lastForeground, ref lastBackground);
 
                 if (y < builder.DisplaySize.Height - 1)
                     stringBuilder.Append(builder.LineTerminator);
@@ -191,7 +186,7 @@ namespace NetAF.Targets.Console.Rendering
         /// <inheritdoc/>
         public AnsiCell GetCell(int x, int y)
         {
-            return new AnsiCell(builder.GetCharacter(x, y), GetForegroundColor(x, y, false), GetBackgroundColor(x, y, false));
+            return new AnsiCell(builder.GetCharacter(x, y), GetForegroundColor(x, y), GetBackgroundColor(x, y));
         }
 
         #endregion

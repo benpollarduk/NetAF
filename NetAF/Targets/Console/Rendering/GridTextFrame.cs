@@ -1,5 +1,4 @@
 using System.Text;
-using NetAF.Rendering;
 
 namespace NetAF.Targets.Console.Rendering
 {
@@ -29,10 +28,8 @@ namespace NetAF.Targets.Console.Rendering
         public string ToPresentableString()
         {
             var stringBuilder = new StringBuilder();
-            var suppressColor = Ansi.IsColorSuppressed();
 
-            if (!suppressColor)
-                stringBuilder.Append(Ansi.GetAnsiBackgroundEscapeSequence(BackgroundColor));
+            stringBuilder.Append(Ansi.GetAnsiBackgroundEscapeSequence(BackgroundColor));
 
             stringBuilder.Append(Ansi.ANSI_HIDE_CURSOR);
 
@@ -44,9 +41,7 @@ namespace NetAF.Targets.Console.Rendering
 
                     if (cell.Character != 0)
                     {
-                        if (!suppressColor)
-                            stringBuilder.Append(Ansi.GetAnsiForegroundEscapeSequence(cell.Foreground));
-
+                        stringBuilder.Append(Ansi.GetAnsiForegroundEscapeSequence(cell.Foreground));
                         stringBuilder.Append(cell.Character);
                     }
                     else
