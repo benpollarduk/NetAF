@@ -1,5 +1,5 @@
 self.assetsManifest = {
-  "version": "8YQVHsa0",
+  "version": "vKeeTrBx",
   "assets": [
     {
       "hash": "sha256-8ZRc1sGeVrPBx4lD717BgRaQekyh78QKV9SKsdt638U=",
@@ -74,16 +74,16 @@ self.assetsManifest = {
       "url": "_framework/NetAF.Blazor.q1zopdmp4i.wasm"
     },
     {
-      "hash": "sha256-W1MOM93ylR34GVMCuFfNmAXwwheLcHcjNj+Caw3V8S0=",
-      "url": "_framework/NetAF.Example.Blazor.pfzhbxdww0.wasm"
+      "hash": "sha256-otZuH0eu9PASLOEl/LbvcLcTbQPg1M9QhIAbLE+Lzw8=",
+      "url": "_framework/NetAF.Example.Blazor.ywgozyqwjw.wasm"
     },
     {
-      "hash": "sha256-lYsLD3cW59uDFtKy3+7O1jPI0srrvshw+1+0M1jB9rk=",
-      "url": "_framework/NetAF.Example.f7e63x2jvq.wasm"
+      "hash": "sha256-8MjRIex1mOwnnj1mL6l6x21gZT+sQIlUE4M65qMiLT8=",
+      "url": "_framework/NetAF.Example.gw60ypw5j5.wasm"
     },
     {
-      "hash": "sha256-gwEDYvU0BpIlejbrIx8Y5zxeUuO0Np2eyn8cBSNspKo=",
-      "url": "_framework/NetAF.zwax8xy0fc.wasm"
+      "hash": "sha256-0eAQvsoQN+mYJUXwOc/Rjx7wSKN40Cvu9F/zZDKwRvc=",
+      "url": "_framework/NetAF.f4lpc37g07.wasm"
     },
     {
       "hash": "sha256-nnZSLV7wDgbyCuzaQwP+Ee4GBGUPJ9tyN6NZArTcgk8=",
@@ -170,7 +170,7 @@ self.assetsManifest = {
       "url": "_framework/blazor.webassembly.js"
     },
     {
-      "hash": "sha256-HYRjPE1xaMHYaxO2J7VkHklFjkfQ28vw+STgk3vWAwM=",
+      "hash": "sha256-Bd4e0hyuAMvSHJ9c5LRx2MzxRJ7fsO7UZlM0+rxAjxE=",
       "url": "_framework/dotnet.js"
     },
     {
