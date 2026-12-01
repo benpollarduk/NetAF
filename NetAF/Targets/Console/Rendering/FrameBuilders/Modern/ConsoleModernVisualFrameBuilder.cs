@@ -31,11 +31,12 @@ namespace NetAF.Targets.Console.Rendering.FrameBuilders.Modern
         {
             gridStringBuilder.Resize(size);
 
-            const int xMargin = 2;
+            var fullDisplay = string.IsNullOrEmpty(visual.Name) && string.IsNullOrEmpty(visual.Description);
+            var xMargin = fullDisplay ? 0 : 2;
             var availableWidth = size.Width - (xMargin * 2);
             var constrainedWidth = GetConstrainedWidth(availableWidth, properties.MaximumNarrativeLineWidth);
 
-            var lastY = 2;
+            var lastY = fullDisplay ? 0 : 2;
 
             if (!string.IsNullOrEmpty(visual.Name))
             {
@@ -50,8 +51,10 @@ namespace NetAF.Targets.Console.Rendering.FrameBuilders.Modern
             GridVisualBuilder finalBuilder = new(properties.BackgroundColor, properties.TitleColor);
             finalBuilder.Resize(size);
 
+            var availableHeight = fullDisplay ? size.Height : size.Height - lastY - 2;
+
             // check if resize of the visual is needed
-            visual = visual.ResizeIfNeeded(new Size(availableWidth, size.Height - lastY - 2), ResizeMode);
+            visual = visual.ResizeIfNeeded(new Size(availableWidth, availableHeight), ResizeMode);
 
             var xOffset = Math.Max(xMargin, size.Width / 2 - visual.Width / 2);
             var yOffset = Math.Max(lastY, size.Height / 2 - visual.Height / 2);

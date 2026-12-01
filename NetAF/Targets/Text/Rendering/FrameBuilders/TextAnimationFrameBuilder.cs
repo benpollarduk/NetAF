@@ -57,21 +57,22 @@ namespace NetAF.Targets.Text.Rendering.FrameBuilders
 
             if (animation.VisualBuilders?.Length > 0)
             {
+                // render to determine the used lines
+                var usedLines = renderNonAnimationContent();
+
+                // determine the render size
+                var renderSize = new Size(size.Width, size.Height - usedLines);
+
+                // clear, restart
+                builder.Clear();
+
+                // check if resize of the animation is needed
+                animation = animation.ResizeIfNeeded(renderSize, ResizeMode);
+
                 foreach (var visualBuilder in animation.VisualBuilders)
                 {
-                    var usedLines = renderNonAnimationContent();
-
-                    if (animation.VisualBuilders?.Length > 0)
-                    {
-                        // determine the render size
-                        var renderSize = new Size(size.Width, size.Height - usedLines);
-
-                        // check if resize of the animation is needed
-                        animation = animation.ResizeIfNeeded(renderSize, ResizeMode);
-
-                        builder.Append(TextAdapter.ConvertGridVisualBuilderToString(visualBuilder));
-                    }
-
+                    renderNonAnimationContent();
+                    builder.Append(TextAdapter.ConvertGridVisualBuilderToString(visualBuilder));
                     frames.Add(builder.ToString());
                 }
             }

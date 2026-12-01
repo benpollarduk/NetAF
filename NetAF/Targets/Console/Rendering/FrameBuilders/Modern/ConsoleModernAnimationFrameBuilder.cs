@@ -32,11 +32,12 @@ namespace NetAF.Targets.Console.Rendering.FrameBuilders.Modern
         {
             gridStringBuilder.Resize(size);
 
-            const int xMargin = 2;
+            var fullDisplay = string.IsNullOrEmpty(animation.Name) && string.IsNullOrEmpty(animation.Description);
+            var xMargin = fullDisplay ? 0 : 2;
             var availableWidth = size.Width - (xMargin * 2);
             var constrainedWidth = GetConstrainedWidth(availableWidth, properties.MaximumNarrativeLineWidth);
 
-            var lastY = 2;
+            var lastY = fullDisplay ? 0 : 2;
 
             if (!string.IsNullOrEmpty(animation.Name))
             {
@@ -50,13 +51,15 @@ namespace NetAF.Targets.Console.Rendering.FrameBuilders.Modern
 
             List<GridVisualFrame> frames = [];
 
+            var availableHeight = fullDisplay ? size.Height : size.Height - lastY - 2;
+
+            // check if resize of the animation is needed
+            animation = animation.ResizeIfNeeded(new Size(availableWidth, availableHeight), ResizeMode);
+
             foreach (var visualBuilder in animation.VisualBuilders)
             {
                 GridVisualBuilder finalBuilder = new(properties.BackgroundColor, properties.TitleColor);
                 finalBuilder.Resize(size);
-
-                // check if resize of the animation is needed
-                animation = animation.ResizeIfNeeded(new Size(availableWidth, size.Height - lastY - 2), ResizeMode);
 
                 var xOffset = Math.Max(xMargin, size.Width / 2 - animation.Width / 2);
                 var yOffset = Math.Max(lastY, size.Height / 2 - animation.Height / 2);

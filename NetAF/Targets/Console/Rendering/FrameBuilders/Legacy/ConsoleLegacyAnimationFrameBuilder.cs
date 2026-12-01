@@ -53,13 +53,13 @@ namespace NetAF.Targets.Console.Rendering.FrameBuilders.Legacy
 
             List<GridVisualFrame> frames = [];
 
+            // check if resize of the animation is needed
+            animation = animation.ResizeIfNeeded(new Size(availableWidth, size.Height - lastY - 2), ResizeMode);
+
             foreach (var visualBuilder in animation.VisualBuilders)
             {
                 GridVisualBuilder finalBuilder = new(properties.BackgroundColor, properties.TitleColor);
                 finalBuilder.Resize(size);
-
-                // check if resize of the animation is needed
-                animation = animation.ResizeIfNeeded(new Size(availableWidth, size.Height - lastY - 2), ResizeMode);
 
                 var xOffset = Math.Max(xMargin, size.Width / 2 - animation.Width / 2);
                 var yOffset = Math.Max(lastY, size.Height / 2 - animation.Height / 2);
