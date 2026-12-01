@@ -12,6 +12,10 @@ namespace NetAF.Rendering
         /// </summary>
         event EventHandler<IFrame> Updated;
         /// <summary>
+        /// Occurs when all updates have finished.
+        /// </summary>
+        event EventHandler<IFrame> Finished;
+        /// <summary>
         /// Start updating.
         /// </summary>
         void Start();

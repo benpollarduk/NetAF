@@ -26,7 +26,7 @@ namespace NetAF.Targets.Text.Rendering.FrameBuilders
         #region Implementation of IAnimationFrameBuilder
 
         /// <inheritdoc/>
-        public IFrame Build(Animation animation, Size size)
+        public IUpdatableFrame Build(Animation animation, Size size)
         {
             List<string> frames = [];
 

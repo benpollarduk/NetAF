@@ -28,7 +28,7 @@ namespace NetAF.Targets.Console.Rendering.FrameBuilders.Modern
         #region Implementation of IAnimationFrameBuilder
 
         /// <inheritdoc/>
-        public IFrame Build(Animation animation, Size size)
+        public IUpdatableFrame Build(Animation animation, Size size)
         {
             gridStringBuilder.Resize(size);
 

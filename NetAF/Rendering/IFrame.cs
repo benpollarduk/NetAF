@@ -1,7 +1,7 @@
 ﻿namespace NetAF.Rendering
 {
     /// <summary>
-    /// Represents any object that represents an in game frame which can be presented.
+    /// Represents any object that represents a presentable frame.
     /// </summary>
     public interface IFrame
     {

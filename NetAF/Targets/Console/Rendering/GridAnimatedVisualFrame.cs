@@ -94,6 +94,7 @@ namespace NetAF.Targets.Console.Rendering
                     if (Options.Cycles != AnimationOptions.Forever && cyclesCompleted == Options.Cycles)
                     {
                         Stop();
+                        Finished?.Invoke(this, this);
                         return;
                     }
 
@@ -218,6 +219,9 @@ namespace NetAF.Targets.Console.Rendering
         public event EventHandler<IFrame> Updated;
 
         /// <inheritdoc/>
+        public event EventHandler<IFrame> Finished;
+
+        /// <inheritdoc/>
         public void Start()
         {
             Stop();
@@ -227,7 +231,10 @@ namespace NetAF.Targets.Console.Rendering
             cyclesCompleted = 0;
 
             if (Frames.Length < 2)
+            {
+                Finished?.Invoke(this, this);
                 return;
+            }
 
             var frequency = (int)TimeSpan.FromSeconds(1d / Options.FramesPerSecond).TotalMilliseconds;
             timer = new Timer(UpdateFrame, null, frequency, frequency);

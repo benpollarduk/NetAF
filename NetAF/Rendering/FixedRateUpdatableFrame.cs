@@ -75,6 +75,7 @@ namespace NetAF.Rendering
                     if (cycles != AnimationOptions.Forever && cyclesCompleted == cycles)
                     {
                         Stop();
+                        Finished?.Invoke(this, this);
                         return;
                     }
 
@@ -111,6 +112,9 @@ namespace NetAF.Rendering
         public event EventHandler<IFrame> Updated;
 
         /// <inheritdoc/>
+        public event EventHandler<IFrame> Finished;
+
+        /// <inheritdoc/>
         public void Start()
         {
             Stop();
@@ -119,7 +123,10 @@ namespace NetAF.Rendering
             cyclesCompleted = 0;
 
             if (Frames.Length < 2)
+            {
+                Finished?.Invoke(this, this);
                 return;
+            }
 
             synchronizationContext = SynchronizationContext.Current;
 

@@ -13,6 +13,6 @@ namespace NetAF.Rendering.FrameBuilders
         /// <param name="animation">The animation.</param>
         /// <param name="size">The size of the frame.</param>
         /// <returns>The frame.</returns>
-        IFrame Build(Animation animation, Size size);
+        IUpdatableFrame Build(Animation animation, Size size);
     }
 }
