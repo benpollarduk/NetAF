@@ -20,6 +20,7 @@ namespace NetAF.Tests.Rendering
             {
                 WasRenderCalled = true;
                 Updated?.Invoke(this, this);
+                Finished?.Invoke(this, this);
                 return base.ToString();
             }
 
